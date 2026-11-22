@@ -196,6 +196,9 @@ domain:api.cloudflare.com
 
 # === 2026-11-04 ===
 domain:alma.now
+domain:workbuddy.ai
+domain:onetrust.com
+domain:cloudcachetci.com
 
 # === 2026-11-05 ===
 domain:cdn.zimperium.com
@@ -210,7 +213,19 @@ domain:mozilla1.com
 domain:jennyhow.com
 
 # === 2026-11-09 ===
-domain:data-v2.hacs.xyz
+domain:hacs.xyz
 
 # === 2026-11-14 ===
 domain:e-0014.e-msedge.net
+
+# === 2026-11-19 ===
+domain:cdn2.coachmag.co.uk
+domain:owll.massey.ac.nz
+domain:photos.demandstudios.com
+domain:thumb11.jfcdns.com
+domain:www.arrirentalgroup.com
+
+# === 2026-11-20 ===
+domain:ui.direct
+
+
