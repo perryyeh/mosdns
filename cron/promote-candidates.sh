@@ -25,7 +25,6 @@ fi
 
 OUT_DIR="${OUT_DIR:-/etc/mosdns/tmp}"
 MY_DIR="${MY_DIR:-/etc/mosdns/my}"
-IGNORELIST="${MOSDNS_IGNORE_LIST:-${IGNORELIST:-$MY_DIR/ignore.txt}}"
 DIRECT_CANDIDATES="$OUT_DIR/not-in-list-direct.txt"
 PROXY_CANDIDATES="$OUT_DIR/not-in-list-proxy.txt"
 WHITELIST="$MY_DIR/whitelist.txt"
@@ -57,10 +56,6 @@ promote_one() {
     additions="$TMPDIR/$label.additions"
     target_new="$TMPDIR/$label.target"
     cand_new="$TMPDIR/$label.candidates"
-    ignore_arg=""
-    if [ -f "$IGNORELIST" ] && [ -r "$IGNORELIST" ]; then
-        ignore_arg="$IGNORELIST"
-    fi
 
     awk -v cutoff="$LOOKBACK_CUTOFF" '
         function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
@@ -92,7 +87,7 @@ promote_one() {
         }
     ' "$candidates" | sort > "$counts"
 
-    awk -v threshold="$threshold" -v targetfile="$target" -v ignorefile="$ignore_arg" '
+    awk -v threshold="$threshold" -v targetfile="$target" '
         function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
         function covered_by_domain_rule(d, x) {
             x=d
@@ -111,17 +106,6 @@ promote_one() {
             }
             return 0
         }
-        function ignored(d, x, t) {
-            t=tolower(d)
-            if (t in ignore_full) return 1
-            x=t
-            while (x != "") {
-                if (x in ignore_domain) return 1
-                if (index(x, ".") == 0) break
-                sub(/^[^.]+\./, "", x)
-            }
-            return 0
-        }
         BEGIN {
             while ((getline line < targetfile) > 0) {
                 s=line; sub(/#.*/, "", s); s=trim(s)
@@ -135,24 +119,10 @@ promote_one() {
                 }
             }
             close(targetfile)
-            if (ignorefile != "") {
-                while ((getline line < ignorefile) > 0) {
-                    s=line; sub(/#.*/, "", s); s=tolower(trim(s))
-                    if (s == "") continue
-                    if (s ~ /^full:/) {
-                        sub(/^full:/, "", s); s=trim(s)
-                        if (s != "") ignore_full[s]=1
-                    } else {
-                        sub(/^domain:/, "", s); s=trim(s)
-                        if (s != "") ignore_domain[s]=1
-                    }
-                }
-                close(ignorefile)
-            }
         }
         {
             d=$1; c=$2 + 0
-            if (c >= threshold && !(d in full_exists) && !covered_by_domain_rule(d) && !ignored(d)) {
+            if (c >= threshold && !(d in full_exists) && !covered_by_domain_rule(d)) {
                 order[++n]=d
                 batch_domain[d]=1
                 batch_count[d]=c

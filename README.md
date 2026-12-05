@@ -27,13 +27,15 @@
    - 最高优先级，压过局域网域名、所有公共规则和自定义白/灰名单
    - 直接返回 NXDOMAIN
 
-3. **自定义灰名单（my/greylist.txt）**
+3. **自定义灰名单（my/greylist.txt、local/greylist.txt）**
    - 压过局域网域名、自定义白名单里的宽泛规则和公共 direct，命中后不降级到后续规则
    - SVCB/HTTPS（qtype 64/65）直接返回 NODATA
    - A 记录走 forward_fakeipv4，AAAA 走 forward_fakeipv6，其他 qtype 返回 Cloudflare / Google 真实结果
+   - `local/greylist.txt` 由 `data.yaml` 与 `my/greylist.txt` 一同加载进同一个灰名单集合，命中后同样直接走灰名单快路径，不进入 `sequence_not_in_list`，因此也不会被自动归纳写入公开的 `my/`
 
-4. **自定义白名单（my/whitelist.txt）**
+4. **自定义白名单（my/whitelist.txt、local/whitelist.txt）**
    - 走 AliDNS / Tencent DNS 直连解析，压过局域网域名和公共 proxy
+   - `local/whitelist.txt` 由 `data.yaml` 与 `my/whitelist.txt` 一同加载进同一个白名单集合，命中后直接走白名单快路径，不进入 `sequence_not_in_list`，因此也不会被自动归纳写入公开的 `my/`
 
 5. **局域网域名（rule/geosite_local.txt）**
    - 直接交由路由器解析
@@ -76,14 +78,14 @@
   - `2`：每天 01:00 只下载 `my/whitelist.txt`、`my/greylist.txt`、`my/blacklist.txt`、`my/hosts.txt`。四个文件来自同一次 `perryyeh/mosdns` main 提交；任一失败或校验失败都保留旧文件。黑名单允许为空，其它三个名单和 hosts 不能为空，也不接受 HTML。
 - 模式 2 与本机候选统计、自动合并互斥。运行时即使旧开关仍为开启，也不会做统计或合并，也不会在模式 1 下下载覆盖本机名单。
 - 自动合并仍按近 7 天进入 not-in-list 次数超过 50 次，只写日期块和 `domain:<qname>`。
-- `my/ignore.txt` 是「不向上归纳的域名列表」：不参与 MosDNS 分流，只用于阻止自动晋升脚本把命中域名写入 `my/whitelist.txt` 和 `my/greylist.txt`。语法与名单一致：`full:` 精确匹配该域名，`domain:` 前缀或裸域名匹配根域及其所有子域，支持 `#` 注释、空行和大小写混写，按标签边界匹配（`zhourunsh.com` 不会误伤 `notzhourunsh.com`）。文件缺失、不可读或为空时脚本照常执行；仓库中只保留空白文件，从汇总节点同步到 GitHub 及向其他节点分发时均不同步、不覆盖此文件。
+- `local/` 目录是私有名单入口：`local/whitelist.txt` 与 `local/greylist.txt` 由 `data.yaml` 和 `my/whitelist.txt`、`my/greylist.txt` 一同加载，命中后直接走白/灰名单快路径，不进入 `sequence_not_in_list`，因此也不会被自动归纳写入公开的 `my/`。仓库只保留 0 字节的空白占位文件；这两个文件不随 `rule/`、`my/` 同步到 GitHub，模式 2 的 `sync-my.sh` 也不会下载它们，适合存放自有/私有域名，并在内网节点之间私有分发。
 
 ## 📖 目录结构
 
 ```text
 rule/     # 公共规则（geosite、geoip、通用分流规则）
 my/       # 自定义规则（hosts、黑名单、白名单、灰名单）
-my/ignore.txt  # 不向上归纳的域名列表：不参与分流，只阻止自动晋升写入白名单/灰名单；仓库保留空白，同步与分发均不覆盖
+local/    # 私有名单（whitelist.txt、greylist.txt）：与 my/ 同名文件一同加载，命中即走白/灰快路径；仓库仅保留空白占位，不同步 GitHub、不在模式 2 下载
 cron/     # 定时任务和 sync.conf 来源
 tmp/      # 运行时输出：未命中名单域名的分流日志（not-in-list-direct.txt / not-in-list-proxy.txt）
 ```
