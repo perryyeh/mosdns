@@ -79,6 +79,7 @@
 - 模式 2 与本机候选统计、自动合并互斥。运行时即使旧开关仍为开启，也不会做统计或合并，也不会在模式 1 下下载覆盖本机名单。
 - 自动合并仍按近 7 天进入 not-in-list 次数超过 50 次，只写日期块和 `domain:<qname>`。
 - `local/` 目录是私有名单入口：`local/whitelist.txt` 与 `local/greylist.txt` 由 `data.yaml` 和 `my/whitelist.txt`、`my/greylist.txt` 一同加载，命中后直接走白/灰名单快路径，不进入 `sequence_not_in_list`，因此也不会被自动归纳写入公开的 `my/`。仓库只保留 0 字节的空白占位文件；这两个文件不随 `rule/`、`my/` 同步到 GitHub，模式 2 的 `sync-my.sh` 也不会下载它们，适合存放自有/私有域名，并在内网节点之间私有分发。
+- 自动晋升脚本 `cron/promote-candidates.sh` 写入 `my/whitelist.txt` 和 `my/greylist.txt` 时，会把 `local/whitelist.txt` 与 `local/greylist.txt` 同时当作排除集：候选域名只要命中其中任一文件的根域、子域（`domain:` 前缀或裸域名）或精确规则（`full:` 前缀），就会被直接跳过，不会写入公开的 `my/` 名单。脚本只读取这两个本地文件，缺失或为空时静默跳过，不会创建或修改它们。
 
 ## 📖 目录结构
 
