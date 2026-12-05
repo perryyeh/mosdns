@@ -76,12 +76,14 @@
   - `2`：每天 01:00 只下载 `my/whitelist.txt`、`my/greylist.txt`、`my/blacklist.txt`、`my/hosts.txt`。四个文件来自同一次 `perryyeh/mosdns` main 提交；任一失败或校验失败都保留旧文件。黑名单允许为空，其它三个名单和 hosts 不能为空，也不接受 HTML。
 - 模式 2 与本机候选统计、自动合并互斥。运行时即使旧开关仍为开启，也不会做统计或合并，也不会在模式 1 下下载覆盖本机名单。
 - 自动合并仍按近 7 天进入 not-in-list 次数超过 50 次，只写日期块和 `domain:<qname>`。
+- `my/ignore.txt` 是「不向上归纳的域名列表」：不参与 MosDNS 分流，只用于阻止自动晋升脚本把命中域名写入 `my/whitelist.txt` 和 `my/greylist.txt`。语法与名单一致：`full:` 精确匹配该域名，`domain:` 前缀或裸域名匹配根域及其所有子域，支持 `#` 注释、空行和大小写混写，按标签边界匹配（`zhourunsh.com` 不会误伤 `notzhourunsh.com`）。文件缺失、不可读或为空时脚本照常执行；仓库中只保留空白文件，从汇总节点同步到 GitHub 及向其他节点分发时均不同步、不覆盖此文件。
 
 ## 📖 目录结构
 
 ```text
 rule/     # 公共规则（geosite、geoip、通用分流规则）
 my/       # 自定义规则（hosts、黑名单、白名单、灰名单）
+my/ignore.txt  # 不向上归纳的域名列表：不参与分流，只阻止自动晋升写入白名单/灰名单；仓库保留空白，同步与分发均不覆盖
 cron/     # 定时任务和 sync.conf 来源
 tmp/      # 运行时输出：未命中名单域名的分流日志（not-in-list-direct.txt / not-in-list-proxy.txt）
 ```
