@@ -245,6 +245,3 @@ domain:metadata.google.internal
 
 # === 2026-12-04 ===
 domain:open.er-api.com
-
-# === 2026-12-05 ===
-domain:zhourunsh.com
