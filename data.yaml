@@ -30,12 +30,14 @@ plugins:
     args:
       files:
         - "./my/greylist.txt"
+        - "./local/greylist.txt"
 
   - tag: geosite_my_whitelist # 自定义白名单 -> 国内（压过公共 proxy）
     type: domain_set
     args:
       files:
         - "./my/whitelist.txt"
+        - "./local/whitelist.txt"
 
   - tag: geosite_block # 公共非法域名 -> 拒绝
     type: domain_set
