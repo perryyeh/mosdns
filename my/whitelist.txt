@@ -55,7 +55,7 @@ domain:cuktech.net
 domain:itcs-lab.com
 
 # === 2026-08-07 ===
-domain:epg.51zmt.top
+domain:51zmt.top
 
 
 # === 2026-11-07 ===
