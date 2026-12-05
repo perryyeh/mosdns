@@ -16,9 +16,6 @@ domain:libtorrent.org
 domain:akadns.net
 domain:transmissionbt.com
 domain:visa.vfsglobal.com
-domain:abacustextile.com
-domain:abacus-textile.com
-domain:yezi.org
 
 # === 2026-06-06 ===
 domain:apple.cn
