@@ -229,3 +229,22 @@ domain:www.arrirentalgroup.com
 domain:ui.direct
 
 
+
+# === 2026-11-24 ===
+domain:reso.help
+
+# === 2026-11-26 ===
+domain:api.smspool.net
+domain:stun.sgponte.com
+
+# === 2026-11-27 ===
+domain:telemetry.astro.build
+
+# === 2026-11-28 ===
+domain:metadata.google.internal
+
+# === 2026-12-04 ===
+domain:open.er-api.com
+
+# === 2026-12-05 ===
+domain:zhourunsh.com
