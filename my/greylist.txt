@@ -26,8 +26,6 @@ domain:datadoghq.com
 domain:giscus.app
 domain:gist.build
 domain:yeh.sh
-domain:inyue.com
-domain:passid.org
 
 # === 2026-06-13 ===
 domain:armbian.com
