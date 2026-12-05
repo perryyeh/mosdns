@@ -29,6 +29,10 @@ DIRECT_CANDIDATES="$OUT_DIR/not-in-list-direct.txt"
 PROXY_CANDIDATES="$OUT_DIR/not-in-list-proxy.txt"
 WHITELIST="$MY_DIR/whitelist.txt"
 GREYLIST="$MY_DIR/greylist.txt"
+# Private/local lists are an exclusion set only. Never create or touch them here.
+LOCAL_DIR="${LOCAL_DIR:-$ROOT/local}"
+LOCAL_WHITELIST="${LOCAL_WHITELIST:-$LOCAL_DIR/whitelist.txt}"
+LOCAL_GREYLIST="${LOCAL_GREYLIST:-$LOCAL_DIR/greylist.txt}"
 RELOAD_MARK="$OUT_DIR/reload-needed"
 TMPDIR="/tmp/mosdns-promote.$$"
 
@@ -46,12 +50,19 @@ cleanup() { rm -rf "$TMPDIR"; }
 trap cleanup EXIT
 mkdir -p "$OUT_DIR" "$MY_DIR" "$TMPDIR"
 touch "$DIRECT_CANDIDATES" "$PROXY_CANDIDATES" "$WHITELIST" "$GREYLIST"
+# Readable local lists are exclusion sources; missing/empty ones are silently ignored.
+local_white=/dev/null
+local_grey=/dev/null
+if [ -r "$LOCAL_WHITELIST" ]; then local_white="$LOCAL_WHITELIST"; fi
+if [ -r "$LOCAL_GREYLIST" ]; then local_grey="$LOCAL_GREYLIST"; fi
 
 promote_one() {
     candidates="$1"
     target="$2"
     threshold="$3"
     label="$4"
+    local_white="$5"
+    local_grey="$6"
     counts="$TMPDIR/$label.counts"
     additions="$TMPDIR/$label.additions"
     target_new="$TMPDIR/$label.target"
@@ -87,7 +98,8 @@ promote_one() {
         }
     ' "$candidates" | sort > "$counts"
 
-    awk -v threshold="$threshold" -v targetfile="$target" '
+    awk -v threshold="$threshold" -v targetfile="$target" \
+        -v local_white="$local_white" -v local_grey="$local_grey" '
         function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
         function covered_by_domain_rule(d, x) {
             x=d
@@ -106,9 +118,10 @@ promote_one() {
             }
             return 0
         }
-        BEGIN {
-            while ((getline line < targetfile) > 0) {
-                s=line; sub(/#.*/, "", s); s=trim(s)
+        function load_rules(file, line, s) {
+            if (file == "") return
+            while ((getline line < file) > 0) {
+                s=line; sub(/#.*/, "", s); s=trim(s); s=tolower(s)
                 if (s == "") continue
                 if (s ~ /^full:/) {
                     sub(/^full:/, "", s)
@@ -118,10 +131,17 @@ promote_one() {
                     if (s != "") domain_exists[s]=1
                 }
             }
-            close(targetfile)
+            close(file)
+        }
+        BEGIN {
+            load_rules(targetfile)
+            # local/whitelist.txt and local/greylist.txt are private exclusion sets:
+            # a candidate covered by either one is never promoted into public my/ lists.
+            load_rules(local_white)
+            load_rules(local_grey)
         }
         {
-            d=$1; c=$2 + 0
+            d=tolower($1); c=$2 + 0
             if (c >= threshold && !(d in full_exists) && !covered_by_domain_rule(d)) {
                 order[++n]=d
                 batch_domain[d]=1
@@ -178,8 +198,8 @@ promote_one() {
     fi
 }
 
-promote_one "$DIRECT_CANDIDATES" "$WHITELIST" "$DIRECT_THRESHOLD" "direct"
-promote_one "$PROXY_CANDIDATES" "$GREYLIST" "$PROXY_THRESHOLD" "proxy"
+promote_one "$DIRECT_CANDIDATES" "$WHITELIST" "$DIRECT_THRESHOLD" "direct" "$local_white" "$local_grey"
+promote_one "$PROXY_CANDIDATES" "$GREYLIST" "$PROXY_THRESHOLD" "proxy" "$local_white" "$local_grey"
 
 report_my_lists() {
     whitelist_count=$(sed -n 's/#.*//; /^[[:space:]]*$/d; p' "$WHITELIST" | wc -l | tr -d ' ')
