@@ -4731,6 +4731,7 @@ buycheapbeatsbydreshop.com
 buycheapbeatsdreuk.com
 buydrdrebeatbox.com
 buyfast-paysmart.net
+buygpt.pro
 buyingfacebooklikes.com
 buyitnow.com
 buyitnow.net
@@ -4772,6 +4773,9 @@ bybit-global.com
 bybit.biz
 bybit.cloud
 bybit.com
+bybit.eu
+bybit.kz
+bybit.org
 bybitglobal.com
 bycbe.com
 bycsi.com
@@ -8789,7 +8793,9 @@ fetishshrine.com
 fetlife.com
 ff.im
 ffacebook.com
+ffbbbdc6d3c353211fe2ba39c9f744cd.com
 ffddff.com
+ffe390afd658c19dcbf707e0597b846d.de
 fffdm.com
 fffucked.com
 fflick.com
@@ -17062,7 +17068,6 @@ ntp.se
 ntp.t.ring.gr.jp
 ntp.tohoku.ac.jp
 ntp.tut.ac.jp
-ntp.ufe.cz
 ntp0.ring.gr.jp
 ntp1.jst.mfeed.ad.jp
 ntp1.plala.or.jp
@@ -17513,6 +17518,7 @@ opac-project.eu
 open.firstory.me
 openai.com
 openai.org
+openaimerge.com
 openamt.com
 openapiplatform.com
 openapiservice.com
@@ -19161,6 +19167,7 @@ qcmod.xyz
 qcomgeo2.com
 qctconnect.com
 qdiehzz7.me
+qgcmz.com
 qgirl.com.tw
 qi-gong.me
 qianbai.tw
@@ -19276,6 +19283,9 @@ qwant.com
 qwant.de
 qwant.fr
 qwant.it
+qwen.ai
+qwen.com
+qwenlm.ai
 qysg.cc
 qysg7.buzz
 qysg8.buzz
@@ -20217,6 +20227,7 @@ seaporn.org
 search.aol.com
 search.com
 search.xxx
+searchgpt.com
 searchlightpictures.com
 searx.me
 seasidestory.tokyo
@@ -22488,7 +22499,6 @@ timdir.com
 time-messenger.ru
 time.com
 time.gov
-time.nrc.ca
 timefxapp.com
 timelinestoryteller.com
 timerbank.ru
@@ -24370,6 +24380,7 @@ waa.tw
 waccas.com
 wadax.ne.jp
 waffle1999.com
+waifulabs.com
 waildberies.ru
 wainao.me
 waisongcha.com
@@ -24974,6 +24985,7 @@ wsjmediakit.com
 wsjplus.com
 wsjshop.com
 wsjwine.com
+wsot2022.com
 wtfpass.com
 wtfpeople.com
 wtmobile.com
@@ -25349,6 +25361,7 @@ xn--r8jwklh769hk43amcfoyl3z3a.com
 xn--ruq8a011kt6y.xn--hxt814e
 xn--sgt856gbjl.cc
 xn--sjqr38j.com
+xn--tiq30f9x7a5ym3tz.com
 xn--tkry91n.com
 xn--u2u927b.com
 xn--ubt498knmf.com
@@ -26547,7 +26560,11 @@ full:adobeereg.com
 full:afa7f374f51cc8991.awsglobalaccelerator.com
 full:agb9r0ad.qllfkl.com
 full:ai.google.dev
+full:aicode.clients.google.com
+full:aicode.clients6.google.com
+full:alkalicore-pa.clients.google.com
 full:alkalicore-pa.clients6.google.com
+full:alkalimakersuite-pa.clients.google.com
 full:alkalimakersuite-pa.clients6.google.com
 full:alt1-mtalk.google.com
 full:alt2-mtalk.google.com
@@ -26563,6 +26580,7 @@ full:angle.com.tw
 full:anime-rule34-world.b-cdn.net
 full:antigravity-pa.googleapis.com
 full:antigravity.googleapis.com
+full:antigravity.static.usercontent.goog
 full:aod-pod-uk-live.akamaized.net
 full:api-p.videomarket.jp
 full:api.viu.now.com
@@ -26855,12 +26873,9 @@ full:ntdofifreemobile-tgc.cdn.hinet.net
 full:ntdofifreepc-tgc.cdn.hinet.net
 full:ntdofifreetv-tgc.cdn.hinet.net
 full:ntdofifreevcpc-tgc.cdn.hinet.net
-full:ntp-b.nist.gov
-full:ntp-c.colorado.edu
-full:ntp-d.nist.gov
-full:ntp-wwv.nist.gov
 full:ntp.time.nl
 full:ntp.ubuntu.com
+full:ntp.ufe.cz
 full:ntp0.ntp-servers.net
 full:ntp1.ntp-servers.net
 full:ntp1.time.nl
@@ -27057,6 +27072,7 @@ full:static.siege-amazon.com
 full:statics-marketingsites-eas-ms-com.akamaized.net
 full:statics-marketingsites-eus-ms-com.akamaized.net
 full:statics-marketingsites-wcus-ms-com.akamaized.net
+full:stdtime.gov.hk
 full:steambroadcast.akamaized.net
 full:steamcdn-a.akamaihd.net
 full:steamcloudsweden.blob.core.windows.net
@@ -27099,11 +27115,16 @@ full:time-e-wwv.nist.gov
 full:time.apple.com
 full:time.asia.apple.com
 full:time.aws.com
+full:time.chu.nrc.ca
 full:time.cloudflare.com
 full:time.euro.apple.com
 full:time.facebook.com
 full:time.google.com
+full:time.hko.hk
 full:time.nist.gov
+full:time.nrc.ca
+full:time.smg.gov.mo
+full:time.ufe.cz
 full:time.windows.com
 full:time1.facebook.com
 full:time1.google.com
@@ -27148,11 +27169,7 @@ full:ubistatic7-a.akamaihd.net
 full:ubistatic8-a.akamaihd.net
 full:ubistatic9-a.akamaihd.net
 full:ulrichsweb.serialssolutions.com
-full:ut1-time.colorado.edu
 full:ut1-wwv.nist.gov
-full:utcnist.colorado.edu
-full:utcnist2.colorado.edu
-full:utcnist3.colorado.edu
 full:uts-api.itunes.apple.com
 full:ve-dash-uk-live.akamaized.net
 full:ve-uhd-push-uk-live.akamaized.net
@@ -27176,6 +27193,7 @@ full:vscode.blob.core.windows.net
 full:vscode.search.windows.net
 full:vsmarketplacebadge.apphb.com
 full:wb-agora-hydra-file-storage-k1.s3.amazonaws.com
+full:webchannel-alkalimakersuite-pa.clients.google.com
 full:webchannel-alkalimakersuite-pa.clients6.google.com
 full:weblive-hamivideo.cdn.hinet.net
 full:weblivea-hamivideo.cdn.hinet.net

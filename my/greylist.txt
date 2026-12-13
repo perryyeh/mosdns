@@ -243,3 +243,19 @@ domain:metadata.google.internal
 
 # === 2026-12-04 ===
 domain:open.er-api.com
+
+# === 2026-12-06 ===
+domain:jetkvm.com
+
+# === 2026-12-07 ===
+domain:orca.dev
+domain:onorca.dev
+
+# === 2026-12-10 ===
+domain:owo.nz
+
+# === 2026-12-11 ===
+domain:aihot.news
+
+# === 2026-12-14 ===
+domain:hk-turn1.xirsys.com
