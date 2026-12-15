@@ -57,3 +57,6 @@ domain:51zmt.top
 
 # === 2026-11-07 ===
 domain:plovercrest.com
+
+# === 2026-12-15 ===
+domain:tracker.m-team.cc

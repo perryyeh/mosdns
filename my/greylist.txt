@@ -35,7 +35,9 @@ domain:raycast.com
 domain:raycast-releases.com
 domain:immich.cloud
 domain:movie-pilot.org
-domain:m-team.cc
+domain:kp.m-team.cc
+domain:img.m-team.cc
+domain:static.m-team.cc
 domain:m-team.io
 
 # === 2026-06-14 ===
