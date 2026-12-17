@@ -1317,6 +1317,7 @@ alexa.com
 alexanderstreet.com
 alfa.me
 alfabank.ru
+alfabank.sale
 alfabank.st
 alfadirect.ru
 alfera.com.hk
@@ -21871,6 +21872,7 @@ t-msedge.net
 t-ofp.ru
 t-pulse.ru
 t-splines.com
+t-static-wv.ru
 t-static.ru
 t-stekovka.ru
 t-tech.dev
@@ -21982,6 +21984,7 @@ taylorandfrancis.com
 taylorfrancis.com
 tb-esim.ru
 tb.pro
+tb.ru
 tbank-online.com
 tbank.ru
 tbcollege.org
@@ -22508,6 +22511,7 @@ timesofindia.indiatimes.com
 timestalks.com
 timeweb.cloud
 timeweb.com
+timeweb.org
 timeweb.tech
 timewebcloud.kz
 timi1.me
@@ -22972,11 +22976,14 @@ tvunetworks.com
 tw-blog.com
 tw.jiepang.com
 tw01.org
+tw1.ru
+tw1.su
 tw985.com
 twapperkeeper.com
 twaud.io
 twavking.com
 twblogger.com
+twc1.net
 twca.com.tw
 twcomix.com
 twcstorage.ru
@@ -23227,6 +23234,7 @@ uncyclopedia.tw
 underhentai.net
 underlords.com
 underwoodammo.com
+undetectable.ai
 unext-info.jp
 unext.co.jp
 unext.jp
@@ -24575,6 +24583,7 @@ websdr.org
 webshare.io
 website-files.com
 website.new
+webtm.ru
 webtoons.com
 webtoonscorp.com
 webtype.com
@@ -26093,6 +26102,7 @@ youtrack.cloud
 youtrannytube.com
 youtu.be
 youtube
+youtube-3rd-party.com
 youtube-nocookie.com
 youtube.ae
 youtube.al
