@@ -25,7 +25,6 @@ domain:datadoghq.com
 # === 2026-06-06 ===
 domain:giscus.app
 domain:gist.build
-domain:yeh.sh
 
 # === 2026-06-13 ===
 domain:armbian.com
@@ -261,3 +260,8 @@ domain:aihot.news
 
 # === 2026-12-14 ===
 domain:hk-turn1.xirsys.com
+
+# === 2026-12-25 ===
+domain:prod-yabuli.qianwen.com
+domain:oauth2-open.qianwen.com
+domain:yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
