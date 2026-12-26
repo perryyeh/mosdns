@@ -1,3 +1,35 @@
+# ai
+domain:statsigapi.net
+domain:featuregates.org
+domain:withpersona.com
+domain:yoti.com
+domain:datadoghq.com
+domain:browser-intake-us5-datadoghq.com
+domain:siftscience.com
+domain:intercom-messenger.com
+domain:intercomusercontent.com
+domain:anthropic-com.ghost.io
+domain:arkoselabs.com
+domain:funcaptcha.com
+domain:workos.com
+domain:workoscdn.com
+domain:clerk.com
+domain:clerk.accounts.dev
+domain:nousresearch.com
+domain:pi.dev
+domain:firecrawl.dev
+domain:tavily.com
+domain:models.dev
+domain:mcp.exa.ai
+domain:usemagpie.ai
+domain:openviking.ai
+domain:alma.now
+domain:workbuddy.ai
+domain:orca.dev
+domain:onorca.dev
+domain:prod-yabuli.qianwen.com
+domain:oauth2-open.qianwen.com
+
 domain:netflix.com.edgesuite.net
 domain:netflixdnstest0.com
 domain:netflixdnstest1.com
@@ -19,8 +51,6 @@ domain:nflximg.net
 domain:nflxsearch.net
 domain:nflxso.net
 domain:nflxvideo.net
-# claude日志
-domain:datadoghq.com
 
 # === 2026-06-06 ===
 domain:giscus.app
@@ -45,8 +75,6 @@ domain:ipinfo.io
 domain:ip-api.com
 domain:v2ex.co
 domain:v2ex.pro
-domain:nousresearch.com
-domain:pi.dev
 
 # === 2026-06-15 ===
 domain:openwebmp.com
@@ -68,9 +96,6 @@ domain:ubnt.com
 domain:home-assistant.io
 
 # === 2026-06-17 ===
-domain:firecrawl.dev
-domain:tavily.com
-domain:models.dev
 domain:yylx.io
 
 # === 2026-06-18 ===
@@ -144,9 +169,6 @@ domain:stun.voipstunt.com
 domain:lscr.io
 domain:tapi.s132.com
 
-# === 2026-08-23 ===
-domain:mcp.exa.ai
-
 # === 2026-08-28 ===
 domain:access.if.iq.com
 domain:cache-video.iq.com
@@ -182,20 +204,11 @@ domain:adapty.io
 
 # === 2026-10-14 ===
 domain:adaptytech.com
-domain:usemagpie.ai
-
-# === 2026-10-23 ===
-domain:openviking.ai
-
-# === 2026-10-24 ===
-domain:withpersona.com
 
 # === 2026-11-02 ===
 domain:api.cloudflare.com
 
 # === 2026-11-04 ===
-domain:alma.now
-domain:workbuddy.ai
 domain:onetrust.com
 domain:cloudcachetci.com
 
@@ -248,10 +261,6 @@ domain:open.er-api.com
 # === 2026-12-06 ===
 domain:jetkvm.com
 
-# === 2026-12-07 ===
-domain:orca.dev
-domain:onorca.dev
-
 # === 2026-12-10 ===
 domain:owo.nz
 
@@ -262,6 +271,4 @@ domain:aihot.news
 domain:hk-turn1.xirsys.com
 
 # === 2026-12-25 ===
-domain:prod-yabuli.qianwen.com
-domain:oauth2-open.qianwen.com
 domain:yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
