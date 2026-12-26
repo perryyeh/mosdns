@@ -1,3 +1,8 @@
+# siri (千问)
+domain:prod-yabuli.qianwen.com
+domain:oauth2-open.qianwen.com
+domain:yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+
 # ai
 domain:statsigapi.net
 domain:featuregates.org
@@ -27,8 +32,6 @@ domain:alma.now
 domain:workbuddy.ai
 domain:orca.dev
 domain:onorca.dev
-domain:prod-yabuli.qianwen.com
-domain:oauth2-open.qianwen.com
 
 domain:netflix.com.edgesuite.net
 domain:netflixdnstest0.com
@@ -269,6 +272,3 @@ domain:aihot.news
 
 # === 2026-12-14 ===
 domain:hk-turn1.xirsys.com
-
-# === 2026-12-25 ===
-domain:yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
